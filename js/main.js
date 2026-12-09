@@ -1369,6 +1369,14 @@ function init() {
   /* Initial Sync              */
   /* ========================= */
 
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    const liveCanonical = `${window.location.origin}${window.location.pathname}`;
+    const canonicalEl = document.querySelector('#canonicalLink');
+    const ogUrlEl = document.querySelector('#ogUrlMeta');
+    if (canonicalEl) canonicalEl.setAttribute('href', liveCanonical);
+    if (ogUrlEl) ogUrlEl.setAttribute('content', liveCanonical);
+  }
+
   updateHintForPointer();
   syncControlsUI();
   refreshRects();

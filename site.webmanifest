@@ -1,0 +1,16 @@
+{
+  "name": "Rex Roshan — Interactive Cursor UI & Motion Portfolio",
+  "short_name": "Cursor Studio",
+  "description": "Zero-dependency interactive cursor UI and motion portfolio with Framer-grade spring physics, multi-shape CSS clip-path masking, ink-flood theme transitions, and curated duotone palettes.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "assets/og-card.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg"
+    }
+  ]
+}

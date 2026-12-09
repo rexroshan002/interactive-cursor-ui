@@ -975,6 +975,90 @@ html[data-theme="dark"] .seg-btn.is-active {
     color: var(--muted-color);
 }
 
+.faq-section {
+    margin-top: 3.25rem;
+    padding-top: 2.75rem;
+    border-top: 1px solid var(--border-color);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+}
+
+.faq-heading {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+}
+
+.faq-lead {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted-color);
+    max-width: 34ch;
+}
+
+.faq-list {
+    border-top: 1px solid var(--border-color);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-question {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.05rem 0;
+    min-height: 48px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-color);
+    user-select: none;
+    transition: opacity 0.16s ease;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question::after {
+    content: "+";
+    font-family: var(--font-ui);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--muted-color);
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ease-out-expo), color 0.16s ease;
+}
+
+.faq-item[open] .faq-question::after {
+    transform: rotate(45deg);
+    color: var(--text-color);
+}
+
+.faq-question:hover {
+    opacity: 0.8;
+}
+
+.faq-answer {
+    margin: 0 0 1.2rem;
+    padding-right: 1.75rem;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--muted-color);
+}
+
 /* ============================= */
 /* Quiet Footer                  */
 /* ============================= */
@@ -1283,7 +1367,8 @@ html[data-theme="dark"] .project-modal {
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
 }
@@ -1294,7 +1379,8 @@ input:focus-visible {
 
 @media (max-width: 900px) {
     .about-split,
-    .principles-grid {
+    .principles-grid,
+    .faq-section {
         grid-template-columns: 1fr;
     }
 

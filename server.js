@@ -26,12 +26,32 @@ const staticOptions = {
 
 app.use('/css', express.static(path.join(__dirname, 'css'), staticOptions));
 app.use('/js', express.static(path.join(__dirname, 'js'), staticOptions));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), staticOptions));
+
+const rootStaticFiles = [
+  '/robots.txt',
+  '/sitemap.xml',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/site.webmanifest',
+  '/404.html',
+];
+
+rootStaticFiles.forEach((routePath) => {
+  app.get(routePath, (_req, res) => {
+    res.sendFile(path.join(__dirname, routePath.slice(1)));
+  });
+});
 
 app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.use((_req, res) => {
+app.use((req, res) => {
+  if (req.accepts('html')) {
+    res.status(404).sendFile(path.join(__dirname, '404.html'));
+    return;
+  }
   res.status(404).type('text/plain').send('Not found');
 });
 

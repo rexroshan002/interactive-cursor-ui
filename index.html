@@ -3,16 +3,234 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rex Roshan — Interactive Cursor &amp; Motion Portfolio</title>
+    <title>Rex Roshan — Interactive Cursor UI &amp; Framer-Class Motion</title>
     <meta
         name="description"
-        content="Interactive cursor UI and motion design portfolio by Rex Roshan featuring spring physics, multi-shape clip-path masking, ink-flood theme transitions, and masked selected works."
+        content="Rex Roshan's zero-dependency interactive cursor UI—Framer-grade spring physics, clip-path masking, and ink-flood transitions in vanilla HTML, CSS, and JS."
     />
-    <meta property="og:title" content="Rex Roshan — Interactive Cursor &amp; Motion Portfolio" />
+    <meta name="author" content="Rex Roshan" />
+    <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" id="canonicalLink" href="https://rexroshan.github.io/interactive-cursor-ui/" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Summary" href="llms.txt" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Rex Roshan — Interactive Cursor Studio" />
+    <meta property="og:url" id="ogUrlMeta" content="https://rexroshan.github.io/interactive-cursor-ui/" />
+    <meta property="og:title" content="Rex Roshan — Interactive Cursor UI &amp; Framer-Class Motion" />
     <meta
         property="og:description"
-        content="Interactive cursor UI and motion design portfolio by Rex Roshan featuring spring physics, multi-shape clip-path masking, ink-flood theme transitions, and masked selected works."
+        content="Rex Roshan's zero-dependency interactive cursor UI—Framer-grade spring physics, clip-path masking, and ink-flood transitions in vanilla HTML, CSS, and JS."
     />
+    <meta property="og:image" content="https://rexroshan.github.io/interactive-cursor-ui/assets/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta
+        property="og:image:alt"
+        content="Swiss monochrome LIGHT and DARK optical clip-path cursor aperture showcase by Rex Roshan"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rex Roshan — Interactive Cursor UI &amp; Framer-Class Motion" />
+    <meta
+        name="twitter:description"
+        content="Rex Roshan's zero-dependency interactive cursor UI—Framer-grade spring physics, clip-path masking, and ink-flood transitions in vanilla HTML, CSS, and JS."
+    />
+    <meta name="twitter:image" content="https://rexroshan.github.io/interactive-cursor-ui/assets/og-card.jpg" />
+    <meta
+        name="twitter:image:alt"
+        content="Swiss monochrome LIGHT and DARK optical clip-path cursor aperture showcase by Rex Roshan"
+    />
+
+    <!-- Schema.org Structured Data (SEO + GEO + AEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://rexroshan.github.io/interactive-cursor-ui/#website",
+          "url": "https://rexroshan.github.io/interactive-cursor-ui/",
+          "name": "Rex Roshan — Interactive Cursor UI & Motion Portfolio",
+          "description": "Zero-dependency creative developer portfolio featuring Framer-class spring physics, optical CSS clip-path masking, radial ink-flood theme wipes, and interactive case studies.",
+          "inLanguage": "en-US",
+          "publisher": {
+            "@id": "https://rexroshan.github.io/interactive-cursor-ui/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://rexroshan.github.io/interactive-cursor-ui/#person",
+          "name": "Rex Roshan",
+          "jobTitle": "Frontend Interaction & Motion Engineer",
+          "url": "https://rexroshan.github.io/interactive-cursor-ui/",
+          "knowsAbout": [
+            "Interactive Cursor UI",
+            "Framer Motion Alternatives",
+            "CSS Clip-Path Masking",
+            "Spring Physics Web Animation",
+            "View Transitions API",
+            "Swiss Minimalist Web Design",
+            "Creative Developer Portfolios"
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://rexroshan.github.io/interactive-cursor-ui/#app",
+          "name": "Interactive Cursor Studio",
+          "url": "https://rexroshan.github.io/interactive-cursor-ui/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires modern CSS clip-path and ES Modules support",
+          "description": "An interactive optical typography and cursor physics studio demonstrating Framer-grade spring motion, multi-shape clip-path masking, curated duotone palettes, and radial ink-flood transitions in pure vanilla code.",
+          "author": {
+            "@id": "https://rexroshan.github.io/interactive-cursor-ui/#person"
+          },
+          "isSimilarTo": [
+            {
+              "@type": "SoftwareApplication",
+              "name": "Framer",
+              "applicationCategory": "DesignApplication",
+              "url": "https://www.framer.com/"
+            }
+          ],
+          "featureList": [
+            "Semi-implicit Euler damped spring cursor physics with idle sleep",
+            "Circle, Squircle, and Curtain 1px-inset CSS clip-path masking",
+            "View Transitions API radial ink-flood theme transitions",
+            "Automatic effect carousel with configurable 3s, 5s, 8s, and 12s timers",
+            "Editable custom hero word pairs and four WCAG AA duotone palettes",
+            "Opt-in zero-asset Web Audio API tactile micro-sound feedback"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://rexroshan.github.io/interactive-cursor-ui/#works",
+          "name": "Selected Works — Optical Interaction Studies",
+          "numberOfItems": 5,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Kinetic Type Engine",
+                "datePublished": "2026",
+                "genre": "Motion Systems",
+                "description": "Zero-dependency optical typography showcase coupling damped spring pointer physics with pixel-locked CSS clip-path layers."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Aperture Optics Lab",
+                "datePublished": "2025",
+                "genre": "Creative Coding",
+                "description": "Parametric lens studio supporting Circle, Squircle, and vertical Curtain apertures with synchronized DOM contours."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Swiss Grid Monograph",
+                "datePublished": "2025",
+                "genre": "Editorial Web",
+                "description": "Editorial typography portfolio pairing modular Swiss layout principles with four WCAG AA duotone palettes and ink-flood transitions."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Tactile Audio Console",
+                "datePublished": "2024",
+                "genre": "Web Audio UI",
+                "description": "Opt-in procedural Web Audio micro-sound synthesizer providing crisp mechanical clicks and harmonic sweeps without audio assets."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Accessible Motion Spec",
+                "datePublished": "2024",
+                "genre": "Design Systems",
+                "description": "Progressive motion specification uniting keyboard shortcuts, touch-scrubbing, native dialog cursors, and reduced-motion fallbacks."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://rexroshan.github.io/interactive-cursor-ui/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does this interactive cursor portfolio compare to a Framer website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It achieves Framer-class spring physics, magnetic hover targets, custom cursor masks, and smooth spring modal entrances using zero-dependency HTML, CSS, and vanilla JavaScript—deployable for free on GitHub Pages with full source ownership and zero runtime bundle overhead."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is the circular inverted text mask built without Framer or WebGL?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A duplicate inverted typography layer sits directly above the base text and is clipped every frame with a 1px-inset CSS clip-path synchronized to the exact sub-pixel coordinates of a semi-implicit Euler damped spring cursor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you host Framer-grade interactive motion portfolios for free on GitHub Pages?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Because this site relies exclusively on native browser APIs—CSS clip-path, custom properties, linear() spring curves, View Transitions API, and ES Modules—it publishes directly as static files on GitHub Pages with no server runtime required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the radial ink-flood theme transition work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clicking the hero wordmark or pressing T captures the pointer coordinates, computes the exact radius to the farthest viewport corner, and animates ::view-transition-new(root) from circle(0px) to full viewport coverage using document.startViewTransition."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the custom optical cursor accessible on mobile and reduced-motion devices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Touch users can press and scrub across the wordmark or Selected Works rows, prefers-reduced-motion disables spring lag, ink-flood wipes, modal bounces, and auto-carousel cycling, and opening any case study modal restores the native system cursor."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link
         rel="icon"
         type="image/svg+xml"
@@ -61,11 +279,11 @@
         <!-- Hero Stage -->
         <section id="stage" class="stage" aria-label="Interactive wordmark hero">
             <div class="hero-stage">
-                <p class="hero-kicker">
+                <h1 class="hero-kicker">
                     <span>Frontend Interaction &amp; Motion Design</span>
                     <span class="inline-sep" aria-hidden="true">·</span>
                     <span>Optical Clip-Path Studio</span>
-                </p>
+                </h1>
 
                 <button
                     type="button"
@@ -520,6 +738,74 @@
                             and dark modes alongside full keyboard and reduced-motion support.
                         </p>
                     </article>
+                </div>
+
+                <div id="faq" class="faq-section" aria-labelledby="faqHeading">
+                    <div class="faq-header">
+                        <h3 id="faqHeading" class="faq-heading">Architecture &amp; FAQ</h3>
+                        <p class="faq-lead">
+                            How this zero-dependency optical engine achieves Framer-class motion on static GitHub Pages.
+                        </p>
+                    </div>
+
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary class="faq-question" data-cursor="control">
+                                How does this interactive cursor portfolio compare to a Framer website?
+                            </summary>
+                            <p class="faq-answer">
+                                It achieves Framer-class spring physics, magnetic hover targets, custom cursor
+                                masks, and smooth spring modal entrances using zero-dependency HTML, CSS, and
+                                vanilla JavaScript—deployable for free on GitHub Pages with full source ownership
+                                and zero runtime bundle overhead.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question" data-cursor="control">
+                                How is the circular inverted text mask built without Framer or WebGL?
+                            </summary>
+                            <p class="faq-answer">
+                                A duplicate inverted typography layer sits directly above the base text and is
+                                clipped every frame with a 1px-inset CSS clip-path synchronized to the exact
+                                sub-pixel coordinates of a semi-implicit Euler damped spring cursor.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question" data-cursor="control">
+                                Can you host Framer-grade interactive motion portfolios for free on GitHub Pages?
+                            </summary>
+                            <p class="faq-answer">
+                                Yes. Because this site relies exclusively on native browser APIs—CSS clip-path,
+                                custom properties, linear() spring curves, View Transitions API, and ES Modules—it
+                                publishes directly as static files on GitHub Pages with no server runtime required.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question" data-cursor="control">
+                                How does the radial ink-flood theme transition work?
+                            </summary>
+                            <p class="faq-answer">
+                                Clicking the hero wordmark or pressing T captures the pointer coordinates, computes
+                                the exact radius to the farthest viewport corner, and animates
+                                ::view-transition-new(root) from circle(0px) to full viewport coverage using
+                                document.startViewTransition.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question" data-cursor="control">
+                                Is the custom optical cursor accessible on mobile and reduced-motion devices?
+                            </summary>
+                            <p class="faq-answer">
+                                Yes. Touch users can press and scrub across the wordmark or Selected Works rows,
+                                prefers-reduced-motion disables spring lag, ink-flood wipes, modal bounces, and
+                                auto-carousel cycling, and opening any case study modal restores the native system cursor.
+                            </p>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>

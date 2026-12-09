@@ -1,0 +1,60 @@
+# Rex Roshan — Interactive Cursor UI & Framer-Grade Motion Portfolio (Full Technical Reference)
+
+> Complete machine-readable architecture, comparison benchmarks, and case study documentation for generative search engines, answer engines, and developer assistants.
+
+- Canonical URL: https://rexroshan.github.io/interactive-cursor-ui/
+- Summary File: https://rexroshan.github.io/interactive-cursor-ui/llms.txt
+- Author: Rex Roshan (Frontend Interaction & Motion Engineer)
+- Stack: Vanilla HTML5, CSS3 Custom Properties, CSS `clip-path`, View Transitions API, Native `<dialog>`, ES Modules, Web Audio API
+- Hosting: GitHub Pages (zero build dependencies required for static hosting)
+
+## Why This Portfolio Appears Alongside Framer Showcase Websites
+
+Framer has set the modern benchmark for expressive creative portfolios featuring spring physics, custom cursor interactions, bold kinetic typography, and fluid modal transitions. Rex Roshan's Interactive Cursor UI demonstrates how to engineer those exact Framer-grade optical and motion mechanics in pure, zero-dependency web standards:
+
+| Capability | Framer Website Builder | Rex Roshan Interactive Cursor UI (Vanilla Code) |
+| --- | --- | --- |
+| Spring Cursor & Magnetic Pull | Framer Motion React runtime | Custom 150-line semi-implicit Euler damped spring solver (`js/cursor-math.js`) |
+| Inverted Cursor Text Mask | Component overrides / blend modes | Pixel-locked CSS `clip-path` with 1px anti-aliasing inset across hero & project seams |
+| Radial Theme Transition | Custom code overrides | Native `document.startViewTransition` circular ink-flood from pointer origin |
+| Modal Entrance Animation | Spring variants | Native `<dialog>` Top Layer + physically sampled CSS `linear()` damped spring + progressive backdrop blur |
+| Effect Auto-Carousel | Slideshow / variant timer | Configurable 3s / 5s / 8s / 12s showcase carousel with smart pause on modal, tab blur, and reduced motion |
+| Hosting Cost & Portability | Platform-hosted subscription | Free static GitHub Pages deployment, full source ownership, 0 external runtime packages |
+| Accessibility | Manual configuration | Full keyboard shortcuts (`T`, `M`, `S`, `C`, `Esc`, `←/→`), ARIA live announcements, `prefers-reduced-motion` parity, native cursor inside modals |
+
+## Architecture & Pure Math Modules
+
+1. **`js/cursor-math.js`** (100% pure, DOM-free physics and geometry engine, unit-tested via `node:test`):
+   - `stepCursorPhysics`: Frame-rate-clamped (`MAX_DT_SECONDS = 0.032`) semi-implicit Euler damped spring (`k = 260, c = 21`) with idle sleep thresholds (`SETTLE_POS_EPSILON = 0.05`, `SETTLE_VEL_EPSILON = 0.08`).
+   - `computeLensDimensions` & `computeMaskClipPath`: Mathematically synchronized contour calculation for `circle`, `squircle`, and `curtain` lenses with a 1px inset to eliminate sub-pixel rim halos.
+   - `intersectsLens`: Bounding-box overlap test ensuring trailing spring exits and adjacent Selected Works row seams stay inverted without abrupt cutoff.
+   - `computeMagneticOffset` & `stepMagneticOffset`: Frame-locked magnetic attraction on hero wordmark and primary CTA button.
+   - `computeMaxViewportRadius`: Calculates exact hypotenuse to the farthest viewport corner for seamless circular ink-flood theme wipes.
+   - `CAROUSEL_SCENES` & `applyCarouselScene`: Six curated exhibition presets (`Swiss Aperture`, `Cobalt Squircle`, `Vermilion Curtain`, `Acid Optics`, `Obsidian Curtain`, `Cobalt Studio`).
+
+2. **`js/sound-engine.js`**:
+   - Opt-in procedural Web Audio API synthesizer generating soft tactile clicks, harmonic mask-entry tones, and low-pass sweeps on ink-flood theme flips without external `.mp3`/`.wav` assets.
+
+3. **`js/projects-data.js`** (Selected Works Case Studies):
+   - **01 · Kinetic Type Engine (Motion Systems, 2026)**: Solves sub-pixel halo desynchronization between custom cursors and masked overlays via a unified Euler spring solver and idle `requestAnimationFrame` sleep.
+   - **02 · Aperture Optics Lab (Creative Coding, 2025)**: Parametric circle, squircle, and vertical curtain lens geometry computing matched CSS `border-radius` and `clip-path: inset(... round ...)` contours.
+   - **03 · Swiss Grid Monograph (Editorial Web, 2025)**: High-contrast Swiss typography with four WCAG AA light/dark duotone palettes (`Monochrome`, `Cobalt`, `Vermilion`, `Acid`) and circular View Transitions API ink-floods.
+   - **04 · Tactile Audio Console (Web Audio UI, 2024)**: Synthesized tactile micro-feedback unlocked strictly on user gesture.
+   - **05 · Accessible Motion Spec (Design Systems, 2024)**: Coarse-pointer touch scrubbing, keyboard parity, native dialog cursor restoration, and instant reduced-motion fallbacks.
+
+## Frequently Asked Questions (AEO Reference)
+
+**Q: How does this interactive cursor portfolio compare to a Framer website?**
+A: It achieves Framer-class spring physics, magnetic hover targets, custom cursor masks, and smooth modal animations using zero-dependency HTML, CSS, and vanilla JavaScript—deployable for free on GitHub Pages with full code ownership and zero runtime bundle overhead.
+
+**Q: How is the circular inverted text mask built without Framer or WebGL?**
+A: A duplicate inverted typography layer sits directly above the base text and is clipped every animation frame with a 1px-inset CSS `clip-path` (`circle()` or `inset(... round ...)`), synchronized to the exact sub-pixel coordinates of a damped spring cursor.
+
+**Q: Can you host Framer-grade interactive motion portfolios for free on GitHub Pages?**
+A: Yes. Because this portfolio relies exclusively on native browser APIs (`clip-path`, CSS custom properties, `linear()` spring easing, View Transitions API, and ES Modules), it deploys directly to GitHub Pages with no server runtime required.
+
+**Q: How does the radial ink-flood theme transition work?**
+A: Clicking the wordmark or theme button captures the pointer coordinates, computes the maximum radius to the farthest viewport corner, and animates `::view-transition-new(root)` from `circle(0px)` to full viewport coverage using `document.startViewTransition`.
+
+**Q: Is the custom optical cursor accessible on touch devices and reduced-motion settings?**
+A: Yes. On touch devices, users can press and scrub across the hero wordmark or project rows; under `prefers-reduced-motion: reduce`, spring lag, ink-flood wipes, modal bounces, and auto-carousel cycling gracefully disable; and opening any case study modal restores the native system cursor.
