@@ -1,0 +1,5 @@
+{
+  "name": "Interactive Cursor UI",
+  "description": "Interactive cursor UI experiment with dynamic clip-path text masking and light/dark theme toggle.",
+  "requestFramePermissions": []
+}

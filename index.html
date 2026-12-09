@@ -1,25 +1,627 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-palette="monochrome">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Interactive Cursor UI | Rex Roshan</title>
+    <title>Rex Roshan — Interactive Cursor &amp; Motion Portfolio</title>
+    <meta
+        name="description"
+        content="Interactive cursor UI and motion design portfolio by Rex Roshan featuring spring physics, multi-shape clip-path masking, ink-flood theme transitions, and masked selected works."
+    />
+    <meta property="og:title" content="Rex Roshan — Interactive Cursor &amp; Motion Portfolio" />
+    <meta
+        property="og:description"
+        content="Interactive cursor UI and motion design portfolio by Rex Roshan featuring spring physics, multi-shape clip-path masking, ink-flood theme transitions, and masked selected works."
+    />
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2309090b'/%3E%3Cpath d='M16 2a14 14 0 0 1 0 28z' fill='%23fafafa'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%2309090b' stroke-width='2'/%3E%3C/svg%3E"
+    />
 
-    <!-- Font -->
-    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/0be010a98aa1f041ab4952d0f55249f1?family=DINTBold">
+    <!-- Fonts: original DINTBold display face + Barlow Condensed, Fraunces editorial serif, Plus Jakarta Sans UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    />
+    <link
+        rel="stylesheet"
+        href="https://db.onlinewebfonts.com/c/0be010a98aa1f041ab4952d0f55249f1?family=DINTBold"
+    />
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+    <header class="topbar">
+        <a href="#stage" class="brand" data-cursor="control">Rex Roshan</a>
 
-    <header>
-        <span id="logo">LIGHT</span>
-        <span id="logoMask">DARK</span>
+        <nav class="topnav" aria-label="Primary">
+            <a href="#stage" class="nav-link" data-cursor="control">Stage</a>
+            <a href="#studio" class="nav-link" data-cursor="control">Studio</a>
+            <a href="#works" class="nav-link" data-cursor="control">Selected Works</a>
+            <a href="#about" class="nav-link" data-cursor="control">About</a>
+        </nav>
+
+        <button
+            type="button"
+            id="themeToggleBtn"
+            class="theme-button"
+            data-cursor="control"
+            data-magnetic="button"
+            aria-pressed="false"
+        >
+            Dark mode
+        </button>
     </header>
 
-    <div id="cursor"></div>
+    <main>
+        <!-- Hero Stage -->
+        <section id="stage" class="stage" aria-label="Interactive wordmark hero">
+            <div class="hero-stage">
+                <p class="hero-kicker">
+                    <span>Frontend Interaction &amp; Motion Design</span>
+                    <span class="inline-sep" aria-hidden="true">·</span>
+                    <span>Optical Clip-Path Studio</span>
+                </p>
 
-    <script src="js/main.js"></script>
+                <button
+                    type="button"
+                    id="logoButton"
+                    class="logo-trigger"
+                    data-magnetic="hero"
+                    aria-pressed="false"
+                    aria-label="LIGHT wordmark, light mode active. Activate to switch to dark mode"
+                >
+                    <span id="logo" class="logo-layer logo-base">LIGHT</span>
+                    <span id="logoMask" class="logo-layer logo-mask" aria-hidden="true">DARK</span>
+                </button>
+
+                <p class="stage-hint" id="stageHint">
+                    <span>Glide across the word to reveal the contrast</span>
+                    <span class="inline-sep" aria-hidden="true">·</span>
+                    <span>Click or press T for ink-flood theme flip</span>
+                </p>
+
+                <div class="word-bar" aria-label="Word pair presets">
+                    <div class="word-presets" role="group" aria-label="Preset word pairs">
+                        <button
+                            type="button"
+                            class="word-preset-btn is-active"
+                            data-word-preset="light-dark"
+                            data-cursor="control"
+                            aria-pressed="true"
+                        >
+                            LIGHT / DARK
+                        </button>
+                        <button
+                            type="button"
+                            class="word-preset-btn"
+                            data-word-preset="form-void"
+                            data-cursor="control"
+                            aria-pressed="false"
+                        >
+                            FORM / VOID
+                        </button>
+                        <button
+                            type="button"
+                            class="word-preset-btn"
+                            data-word-preset="noise-signal"
+                            data-cursor="control"
+                            aria-pressed="false"
+                        >
+                            NOISE / SIGNAL
+                        </button>
+                        <button
+                            type="button"
+                            class="word-preset-btn"
+                            data-word-preset="still-motion"
+                            data-cursor="control"
+                            aria-pressed="false"
+                        >
+                            STILL / MOTION
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="editWordsToggle"
+                        class="word-edit-toggle"
+                        data-cursor="control"
+                        aria-expanded="false"
+                        aria-controls="wordEditorForm"
+                    >
+                        Edit words
+                    </button>
+                </div>
+
+                <form id="wordEditorForm" class="word-editor" hidden novalidate>
+                    <div class="word-editor-fields">
+                        <label class="field">
+                            <span class="field-label">Base word</span>
+                            <input
+                                type="text"
+                                id="baseWordInput"
+                                name="baseWord"
+                                maxlength="12"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="e.g. CRAFT"
+                                data-cursor="control"
+                            />
+                        </label>
+
+                        <label class="field">
+                            <span class="field-label">Masked word</span>
+                            <input
+                                type="text"
+                                id="maskWordInput"
+                                name="maskWord"
+                                maxlength="12"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="e.g. CODE"
+                                data-cursor="control"
+                            />
+                        </label>
+
+                        <button
+                            type="submit"
+                            class="apply-btn"
+                            data-cursor="control"
+                        >
+                            Apply words
+                        </button>
+                    </div>
+
+                    <p
+                        id="wordEditorError"
+                        class="field-error"
+                        role="alert"
+                        aria-live="polite"
+                        hidden
+                    ></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Studio Controls Dock -->
+        <section id="studio" class="studio-section" aria-label="Cursor and palette studio controls">
+            <div class="container">
+                <div class="studio-header">
+                    <h2 class="section-eyebrow">Studio Controls</h2>
+                    <button
+                        type="button"
+                        id="resetDefaultsBtn"
+                        class="text-action"
+                        data-cursor="control"
+                    >
+                        Reset defaults
+                    </button>
+                </div>
+
+                <div class="studio-grid">
+                    <div class="control-group">
+                        <span class="control-label" id="motionLabel">Motion</span>
+                        <div class="segmented" role="group" aria-labelledby="motionLabel">
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-motion="instant"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Instant
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-motion="smooth"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Smooth
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn is-active"
+                                data-motion="spring"
+                                data-cursor="control"
+                                aria-pressed="true"
+                            >
+                                Spring
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label" id="shapeLabel">Shape</span>
+                        <div class="segmented" role="group" aria-labelledby="shapeLabel">
+                            <button
+                                type="button"
+                                class="seg-btn is-active"
+                                data-shape="circle"
+                                data-cursor="control"
+                                aria-pressed="true"
+                            >
+                                Circle
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-shape="squircle"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Squircle
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-shape="curtain"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Curtain
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label" id="sizeLabel">Lens</span>
+                        <div class="segmented" role="group" aria-labelledby="sizeLabel">
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-size="compact"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Compact
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn is-active"
+                                data-size="standard"
+                                data-cursor="control"
+                                aria-pressed="true"
+                            >
+                                Standard
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-size="oversized"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                Oversized
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label" id="paletteLabel">Palette</span>
+                        <div class="segmented" role="group" aria-labelledby="paletteLabel">
+                            <button
+                                type="button"
+                                class="seg-btn is-active"
+                                data-palette-btn="monochrome"
+                                data-cursor="control"
+                                aria-pressed="true"
+                            >
+                                <span class="swatch swatch-monochrome" aria-hidden="true"></span>
+                                Monochrome
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-palette-btn="cobalt"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                <span class="swatch swatch-cobalt" aria-hidden="true"></span>
+                                Cobalt
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-palette-btn="vermilion"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                <span class="swatch swatch-vermilion" aria-hidden="true"></span>
+                                Vermilion
+                            </button>
+                            <button
+                                type="button"
+                                class="seg-btn"
+                                data-palette-btn="acid"
+                                data-cursor="control"
+                                aria-pressed="false"
+                            >
+                                <span class="swatch swatch-acid" aria-hidden="true"></span>
+                                Acid
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group control-toggles">
+                        <button
+                            type="button"
+                            id="magneticToggleBtn"
+                            class="toggle-btn is-active"
+                            data-cursor="control"
+                            aria-pressed="true"
+                        >
+                            Magnetic: On
+                        </button>
+                        <button
+                            type="button"
+                            id="soundToggleBtn"
+                            class="toggle-btn"
+                            data-cursor="control"
+                            aria-pressed="false"
+                        >
+                            Sound: Off
+                        </button>
+                    </div>
+                </div>
+
+                <div class="carousel-bar" aria-label="Automatic effect carousel">
+                    <div class="carousel-controls">
+                        <button
+                            type="button"
+                            id="carouselToggleBtn"
+                            class="toggle-btn is-active"
+                            data-cursor="control"
+                            aria-pressed="true"
+                        >
+                            Auto Carousel: On
+                        </button>
+
+                        <div class="control-group">
+                            <span class="control-label" id="intervalLabel">Timer</span>
+                            <div class="segmented" role="group" aria-labelledby="intervalLabel">
+                                <button
+                                    type="button"
+                                    class="seg-btn tabular-nums"
+                                    data-carousel-interval="3"
+                                    data-cursor="control"
+                                    aria-pressed="false"
+                                >
+                                    3s
+                                </button>
+                                <button
+                                    type="button"
+                                    class="seg-btn tabular-nums is-active"
+                                    data-carousel-interval="5"
+                                    data-cursor="control"
+                                    aria-pressed="true"
+                                >
+                                    5s
+                                </button>
+                                <button
+                                    type="button"
+                                    class="seg-btn tabular-nums"
+                                    data-carousel-interval="8"
+                                    data-cursor="control"
+                                    aria-pressed="false"
+                                >
+                                    8s
+                                </button>
+                                <button
+                                    type="button"
+                                    class="seg-btn tabular-nums"
+                                    data-carousel-interval="12"
+                                    data-cursor="control"
+                                    aria-pressed="false"
+                                >
+                                    12s
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-status">
+                        <span id="carouselSceneMeta" class="carousel-scene-text tabular-nums">
+                            01 / 06 · Swiss Aperture
+                        </span>
+                        <div class="carousel-step-group" role="group" aria-label="Step effect scenes">
+                            <button
+                                type="button"
+                                id="carouselPrevBtn"
+                                class="carousel-step-btn"
+                                data-cursor="control"
+                                aria-label="Previous effect scene"
+                            >
+                                ←
+                            </button>
+                            <button
+                                type="button"
+                                id="carouselNextBtn"
+                                class="carousel-step-btn"
+                                data-cursor="control"
+                                aria-label="Next effect scene"
+                            >
+                                →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-progress" aria-hidden="true">
+                <div id="carouselProgressBar" class="carousel-progress-bar"></div>
+            </div>
+        </section>
+
+        <!-- Selected Works Masked Index -->
+        <section id="works" class="works-section" aria-labelledby="worksHeading">
+            <div class="container">
+                <div class="section-heading-row">
+                    <div>
+                        <h2 id="worksHeading" class="section-title">Selected Works</h2>
+                        <p class="section-subtitle">
+                            Hover across any study to inspect its optical mechanic · Click to open full breakdown
+                        </p>
+                    </div>
+                    <span class="section-count tabular-nums">05 Interaction Studies</span>
+                </div>
+
+                <ul id="worksList" class="works-list">
+                    <!-- Populated from js/projects-data.js -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- About & Principles -->
+        <section id="about" class="about-section" aria-labelledby="aboutHeading">
+            <div class="container">
+                <div class="about-split">
+                    <div>
+                        <h2 id="aboutHeading" class="section-title">Craft &amp; Method</h2>
+                    </div>
+                    <div class="about-copy">
+                        <p class="about-lead">
+                            Rex Roshan is a frontend developer focused on tactile UI interaction,
+                            optical typography, and frame-accurate motion systems for the web.
+                        </p>
+                        <p class="about-body">
+                            Every element on this page runs on vanilla HTML, CSS custom properties,
+                            and a unified damped-spring geometry engine—avoiding fragile raster filter
+                            pipelines so typography stays razor-sharp, accessible, and responsive across
+                            desktop and touch screens.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="principles-grid">
+                    <article class="principle-item">
+                        <h3 class="principle-title">01. Compositor Discipline</h3>
+                        <p class="principle-text">
+                            Pointer motion, magnetic pull, and lens clipping run from cached geometry
+                            with automatic idle sleep once spring velocity settles.
+                        </p>
+                    </article>
+                    <article class="principle-item">
+                        <h3 class="principle-title">02. Optical Precision</h3>
+                        <p class="principle-text">
+                            Circle, squircle, and vertical curtain apertures compute matching cursor
+                            contours and 1px-inset clip paths with zero sub-pixel rim bleed.
+                        </p>
+                    </article>
+                    <article class="principle-item">
+                        <h3 class="principle-title">03. Accessible Polarity</h3>
+                        <p class="principle-text">
+                            Every curated duotone palette preserves WCAG AA readability in both light
+                            and dark modes alongside full keyboard and reduced-motion support.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-meta">
+                <span>Rex Roshan</span>
+                <span aria-hidden="true">·</span>
+                <span>Interactive Cursor UI</span>
+            </div>
+
+            <div class="footer-shortcuts">
+                <span>T Theme</span>
+                <span aria-hidden="true">·</span>
+                <span>M Magnetic</span>
+                <span aria-hidden="true">·</span>
+                <span>S Sound</span>
+                <span aria-hidden="true">·</span>
+                <span>C Carousel</span>
+                <span aria-hidden="true">·</span>
+                <span>Esc Close</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Detail Modal -->
+    <dialog id="projectModal" class="project-modal" aria-labelledby="modalTitle">
+        <div class="modal-surface">
+            <header class="modal-header">
+                <div class="modal-meta tabular-nums">
+                    <span id="modalIndex">01</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="modalDiscipline">Motion Systems</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="modalYear">2026</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="modalCloseBtn"
+                    class="modal-close"
+                    data-cursor="control"
+                    aria-label="Close case study"
+                >
+                    ✕
+                </button>
+            </header>
+
+            <div class="modal-body">
+                <h2 id="modalTitle" class="modal-title">Kinetic Type Engine</h2>
+                <p id="modalRole" class="modal-role">Role: Design Engineer</p>
+                <p id="modalSummary" class="modal-summary"></p>
+
+                <div class="modal-columns">
+                    <div class="modal-block">
+                        <h3 class="modal-block-title">Challenge</h3>
+                        <p id="modalChallenge" class="modal-block-text"></p>
+                    </div>
+                    <div class="modal-block">
+                        <h3 class="modal-block-title">Interaction Mechanic</h3>
+                        <p id="modalMechanic" class="modal-block-text"></p>
+                    </div>
+                </div>
+
+                <div class="modal-footer-meta">
+                    <div class="modal-block">
+                        <h3 class="modal-block-title">Deliverables</h3>
+                        <p id="modalDeliverables" class="modal-deliverables"></p>
+                    </div>
+                    <div class="modal-block">
+                        <h3 class="modal-block-title">Outcome</h3>
+                        <p id="modalOutcome" class="modal-block-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="modal-nav">
+                <button
+                    type="button"
+                    id="modalPrevBtn"
+                    class="modal-nav-btn"
+                    data-cursor="control"
+                >
+                    ← Previous study
+                </button>
+                <button
+                    type="button"
+                    id="modalNextBtn"
+                    class="modal-nav-btn"
+                    data-cursor="control"
+                >
+                    Next study →
+                </button>
+            </footer>
+        </div>
+    </dialog>
+
+    <div id="srStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="cursor" class="custom-cursor" aria-hidden="true"></div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
